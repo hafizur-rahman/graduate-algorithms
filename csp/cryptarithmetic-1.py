@@ -4,7 +4,7 @@
 #
 #  Requires:  pip install python-constraints
 
-from constraint import Problem, AllDifferentConstraint
+from constraint import Problem, AllDifferentConstraint, NotInSetConstraint
 
 # ----- 1.  Problem definition --------------------------------------------
 prob = Problem()
@@ -17,8 +17,7 @@ prob.addVariables(letters, range(10))
 
 # ----- 2.  Leading‑letter constraints --------------------------------------
 #  T and F are the first digits of a number → they cannot be 0
-prob.addConstraint(lambda t: t != 0, ['T'])
-prob.addConstraint(lambda f: f != 0, ['F'])
+prob.addConstraint(NotInSetConstraint([0]), "TF")
 
 # ----- 3.  All letters must be different ----------------------------------
 prob.addConstraint(AllDifferentConstraint(), letters)
